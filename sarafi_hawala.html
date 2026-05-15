@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0A0F1E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="صرافی خیبر">
+<title>صرافی خیبر</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --bg:      #0A0F1E;
+  --card:    #111827;
+  --elev:    #1A2235;
+  --border:  #1F2D45;
+  --primary: #1D6EE8;
+  --accent:  #00D4AA;
+  --success: #10B981;
+  --warn:    #F59E0B;
+  --danger:  #EF4444;
+  --info:    #3B82F6;
+  --gold:    #D4AF37;
+  --txt:     #F1F5F9;
+  --txt2:    #94A3B8;
+  --muted:   #475569;
+  --font:    'Vazirmatn', 'Tahoma', sans-serif;
+  --r:14px; --rs:10px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--font);background:var(--bg);color:var(--txt);direction:rtl;overscroll-behavior:none}
+input,button,select,textarea{font-family:var(--font)}
+
+/* ── SCREENS ── */
+.scr{position:fixed;inset:0;display:none;flex-direction:column;overflow:hidden}
+.scr.on{display:flex}
+
+/* ── SPLASH ── */
+#spl{align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 40%,#0d1f4a,var(--bg) 70%)}
+.spl-logo{width:100px;height:100px;background:linear-gradient(135deg,var(--primary),var(--accent));
+  border-radius:28px;display:flex;align-items:center;justify-content:center;font-size:52px;
+  box-shadow:0 0 60px rgba(29,110,232,.45);margin-bottom:24px;
+  animation:pop .8s cubic-bezier(.34,1.56,.64,1)}
+.spl-t{font-size:28px;font-weight:800;margin-bottom:8px}
+.spl-s{color:var(--muted);font-size:14px;margin-bottom:48px}
+.spin{width:36px;height:36px;border:2px solid rgba(29,110,232,.2);
+  border-top-color:var(--primary);border-radius:50%;animation:spin 1s linear infinite}
+
+/* ── LOGIN ── */
+#lgn{align-items:center;justify-content:center;padding:24px;overflow-y:auto;
+  background:radial-gradient(ellipse at 50% 30%,#0d1f4a,var(--bg) 65%)}
+.lgn-w{width:100%;max-width:400px;animation:up .5s ease}
+.lgn-logo{width:80px;height:80px;background:linear-gradient(135deg,var(--primary),var(--accent));
+  border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:42px;
+  box-shadow:0 0 40px rgba(29,110,232,.35);margin:0 auto 18px}
+.lgn-t{text-align:center;font-size:22px;font-weight:800;margin-bottom:6px}
+.lgn-s{text-align:center;color:var(--muted);font-size:13px;margin-bottom:36px}
+
+/* ── CARD ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px}
+.card-t{text-align:center;font-size:18px;font-weight:700;margin-bottom:22px}
+
+/* ── FORM ── */
+.fg{margin-bottom:14px}
+.fl{display:block;font-size:12px;color:var(--muted);margin-bottom:7px;font-weight:500}
+.fi{width:100%;padding:13px 15px;background:var(--elev);border:1px solid var(--border);
+  border-radius:var(--rs);color:var(--txt);font-size:15px;font-family:var(--font);
+  outline:none;transition:border-color .2s}
+.fi:focus{border-color:var(--primary)}
+.fi.ltr{direction:ltr;text-align:left}
+.fsel{width:100%;padding:13px 15px;background:var(--elev);border:1px solid var(--border);
+  border-radius:var(--rs);color:var(--txt);font-size:14px;font-family:var(--font);outline:none;appearance:none}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fdiv{height:1px;background:var(--border);margin:14px 0}
+.fsec{font-size:12px;font-weight:700;color:var(--txt2);margin-bottom:12px}
+
+/* ── BUTTONS ── */
+.btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;
+  padding:14px;border:none;border-radius:var(--r);font-size:15px;font-weight:700;
+  font-family:var(--font);cursor:pointer;transition:opacity .2s,transform .1s}
+.btn:active{transform:scale(.97)}
+.bp{background:var(--primary);color:#fff}
+.bs{background:var(--success);color:#fff}
+.bd{background:var(--danger);color:#fff}
+.bg{background:var(--elev);color:var(--txt2);border:1px solid var(--border)}
+.btn-sm{padding:9px 15px;font-size:13px;border-radius:var(--rs);width:auto}
+
+/* ── ERROR BOX ── */
+.ebox{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);
+  border-radius:var(--rs);padding:11px;display:flex;gap:8px;align-items:center;
+  font-size:13px;color:var(--danger);margin-bottom:14px}
+
+/* ── MAIN APP ── */
+#app{flex-direction:column}
+.app-body{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
+  padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--card);border-bottom:1px solid var(--border);
+  padding:11px 15px;display:flex;align-items:center;gap:0;
+  position:sticky;top:0;z-index:50;flex-shrink:0}
+.tb-logo{width:38px;height:38px;background:linear-gradient(135deg,var(--primary),var(--accent));
+  border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.tb-info{flex:1;margin-right:10px}
+.tb-n{font-size:14px;font-weight:700}
+.tb-u{font-size:10px;color:var(--muted)}
+.badge{padding:3px 9px;border-radius:7px;font-size:10px;font-weight:700}
+.ba{background:rgba(212,175,55,.15);color:var(--gold);border:1px solid rgba(212,175,55,.4)}
+.be{background:rgba(29,110,232,.15);color:var(--primary);border:1px solid rgba(29,110,232,.4)}
+
+/* ── BOTTOM NAV ── */
+.bnav{position:fixed;bottom:0;left:0;right:0;background:var(--card);
+  border-top:1px solid var(--border);display:flex;z-index:50;
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;padding:9px 4px;
+  cursor:pointer;border:none;background:none;color:var(--muted);
+  font-family:var(--font);font-size:9px;gap:3px;transition:color .2s}
+.ni.on{color:var(--primary)}
+.ni-i{font-size:20px;line-height:1}
+
+/* ── TABS ── */
+.tab{display:none}
+.tab.on{display:block}
+
+/* ── STATS GRID ── */
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:14px}
+.scard{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:15px}
+.scard .si{font-size:22px;margin-bottom:7px}
+.scard .sv{font-size:20px;font-weight:800}
+.scard .sl{font-size:11px;color:var(--muted);margin-top:3px}
+
+.sec-h{display:flex;align-items:center;justify-content:space-between;padding:7px 15px 3px}
+.sec-t{font-size:13px;font-weight:700;color:var(--txt2)}
+.sec-l{font-size:12px;color:var(--primary);cursor:pointer}
+
+/* ── TRANSFER CARD ── */
+.tc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:15px;margin:0 14px 11px;cursor:pointer;transition:border-color .15s,transform .1s}
+.tc:active{border-color:var(--primary);transform:scale(.99)}
+.tc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
+.tc-code{font-size:13px;font-weight:700;color:var(--primary)}
+.tc-date{font-size:10px;color:var(--muted)}
+.tc-ppl{display:flex;flex-direction:column;gap:7px;margin-bottom:11px}
+.tc-p{display:flex;align-items:center;gap:8px;font-size:13px}
+.tc-pi{width:27px;height:27px;border-radius:8px;display:flex;align-items:center;
+  justify-content:center;font-size:13px;flex-shrink:0}
+.tc-pn{font-weight:600}
+.tc-pp{font-size:10px;color:var(--muted)}
+.tc-bot{display:flex;align-items:center;justify-content:space-between}
+.tc-amt{font-size:15px;font-weight:800;color:var(--accent)}
+.sbadge{padding:3px 9px;border-radius:20px;font-size:10px;font-weight:700}
+.sp{background:rgba(245,158,11,.15);color:var(--warn)}
+.ss{background:rgba(59,130,246,.15);color:var(--info)}
+.sd{background:rgba(16,185,129,.15);color:var(--success)}
+.sc{background:rgba(239,68,68,.15);color:var(--danger)}
+
+/* ── FAB ── */
+.fab{position:fixed;bottom:calc(80px + env(safe-area-inset-bottom,0px));left:15px;
+  background:var(--primary);color:#fff;border:none;border-radius:15px;padding:13px 19px;
+  display:flex;align-items:center;gap:7px;font-family:var(--font);font-size:14px;font-weight:700;
+  cursor:pointer;box-shadow:0 4px 20px rgba(29,110,232,.5);transition:transform .2s;z-index:49}
+.fab:active{transform:scale(.95)}
+
+/* ── OVERLAY / SHEET ── */
+.ovl{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:100;
+  display:none;align-items:flex-end}
+.ovl.on{display:flex}
+.sheet{background:var(--card);border-radius:20px 20px 0 0;width:100%;
+  max-height:93vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding-bottom:env(safe-area-inset-bottom,16px);animation:up .28s ease}
+.sh{width:36px;height:4px;background:var(--border);border-radius:2px;margin:11px auto}
+.s-hdr{padding:0 18px 14px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between}
+.s-t{font-size:17px;font-weight:700}
+.s-x{background:none;border:none;color:var(--muted);font-size:24px;cursor:pointer;line-height:1}
+.s-b{padding:18px}
+
+/* ── DETAIL ── */
+.ds{background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  margin-bottom:11px;overflow:hidden}
+.ds-t{padding:11px 15px;font-size:11px;font-weight:700;color:var(--primary);
+  border-bottom:1px solid var(--border)}
+.dr{display:flex;justify-content:space-between;align-items:center;
+  padding:9px 15px;border-bottom:1px solid rgba(31,45,69,.5)}
+.dr:last-child{border-bottom:none}
+.dk{font-size:12px;color:var(--muted)}
+.dv{font-size:13px;font-weight:600;direction:ltr;text-align:left}
+.dv.hi{font-size:15px;font-weight:800;color:var(--accent)}
+.sbanner{padding:13px;border-radius:var(--r);margin-bottom:11px;
+  display:flex;align-items:center;justify-content:center;gap:9px;font-size:16px;font-weight:700}
+
+/* ── TYPE TOGGLE ── */
+.ttog{display:flex;background:var(--elev);border-radius:var(--rs);padding:4px;gap:3px;margin-bottom:15px}
+.tb{flex:1;padding:9px;border:none;border-radius:8px;font-family:var(--font);font-size:13px;
+  font-weight:600;cursor:pointer;transition:all .2s;background:none;color:var(--muted)}
+.tb.on{background:var(--primary);color:#fff}
+
+/* ── USERS ── */
+.uc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:15px;margin:0 14px 11px}
+.ua{width:44px;height:44px;border-radius:12px;background:var(--elev);
+  display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+
+/* ── REPORT ── */
+.rsum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;padding:14px}
+.rst{background:var(--card);border:1px solid var(--border);border-radius:var(--rs);
+  padding:11px;text-align:center}
+.rv{font-size:17px;font-weight:800}
+.rl{font-size:10px;color:var(--muted);margin-top:3px}
+
+/* ── SEARCH ── */
+.sbar{margin:11px 14px;position:relative}
+.si2{width:100%;padding:11px 38px 11px 14px;background:var(--elev);
+  border:1px solid var(--border);border-radius:var(--rs);color:var(--txt);
+  font-size:14px;font-family:var(--font);outline:none}
+.si2:focus{border-color:var(--primary)}
+.sico{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px}
+
+/* ── CHIPS ── */
+.chips{display:flex;gap:7px;padding:0 14px 11px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{padding:6px 13px;border-radius:20px;border:1px solid var(--border);background:var(--elev);
+  color:var(--txt2);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;
+  font-family:var(--font);transition:all .15s}
+.chip.on{background:var(--primary);border-color:var(--primary);color:#fff}
+
+/* ── EMPTY ── */
+.emp{text-align:center;padding:50px 20px;color:var(--muted)}
+.emp-i{font-size:44px;margin-bottom:11px}
+.emp-t{font-size:13px}
+
+/* ── AUDIT ── */
+.ait{padding:13px 15px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:11px}
+.aii{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;
+  justify-content:center;font-size:15px;flex-shrink:0}
+
+/* ── INSTALL BANNER ── */
+.ibanner{position:fixed;top:0;left:0;right:0;z-index:200;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  padding:13px 15px;display:flex;align-items:center;gap:11px;
+  transform:translateY(-100%);transition:transform .4s ease}
+.ibanner.show{transform:translateY(0)}
+.ib-x{background:none;border:none;color:rgba(255,255,255,.8);font-size:20px;cursor:pointer}
+.ib-btn{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);color:#fff;
+  padding:7px 14px;border-radius:9px;font-family:var(--font);font-size:13px;font-weight:700;cursor:pointer}
+
+/* ── TOAST ── */
+#tst{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--elev);color:var(--txt);padding:11px 22px;border-radius:12px;
+  font-size:13px;font-weight:600;z-index:9999;opacity:0;transition:all .3s;
+  white-space:nowrap;pointer-events:none;border:1px solid var(--border)}
+
+/* ── ANIMATIONS ── */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+</style>
+</head>
+<body>
+
+<!-- INSTALL BANNER -->
+<div class="ibanner" id="ib">
+  <div style="flex:1">
+    <div style="font-size:13px;font-weight:700">📲 نصب اپ صرافی خیبر</div>
+    <div style="font-size:11px;opacity:.8;margin-top:2px">روی گوشی نصب کنید</div>
+  </div>
+  <button class="ib-btn" id="ibBtn">نصب</button>
+  <button class="ib-x" id="ibX">✕</button>
+</div>
+
+<!-- SPLASH -->
+<div class="scr on" id="spl">
+  <div class="spl-logo">💱</div>
+  <div class="spl-t">صرافی خیبر</div>
+  <div class="spl-s">سیستم مدیریت حواله</div>
+  <div class="spin"></div>
+</div>
+
+<!-- LOGIN -->
+<div class="scr" id="lgn">
+  <div class="lgn-w">
+    <div class="lgn-logo">💱</div>
+    <div class="lgn-t">صرافی خیبر</div>
+    <div class="lgn-s">سیستم مدیریت حواله</div>
+    <div class="card">
+      <div class="card-t">ورود به سیستم</div>
+      <div id="lerr" class="ebox" style="display:none">⚠️ <span id="lerrm"></span></div>
+      <div class="fg">
+        <label class="fl">نام کاربری</label>
+        <input class="fi ltr" id="un" type="text" autocomplete="username" placeholder="admin">
+      </div>
+      <div class="fg">
+        <label class="fl">رمز عبور</label>
+        <input class="fi ltr" id="pw" type="password" autocomplete="current-password" placeholder="••••••">
+      </div>
+      <button class="btn bp" onclick="doLogin()">ورود</button>
+    </div>
+    <p style="text-align:center;margin-top:14px;font-size:11px;color:var(--muted)">نسخه ۱.۰.۰ — آفلاین</p>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div class="scr" id="app">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="tb-logo">💱</div>
+    <div class="tb-info">
+      <div class="tb-n">صرافی خیبر</div>
+      <div class="tb-u" id="tbUser"></div>
+    </div>
+    <span class="badge" id="tbBadge"></span>
+  </div>
+
+  <!-- BODY -->
+  <div class="app-body">
+
+    <!-- DASHBOARD TAB -->
+    <div class="tab on" id="tDash">
+      <div class="sgrid">
+        <div class="scard"><div class="si">📋</div><div class="sv" id="stTotal">۰</div><div class="sl">کل حواله‌ها</div></div>
+        <div class="scard"><div class="si">⏳</div><div class="sv" style="color:var(--warn)" id="stPend">۰</div><div class="sl">در انتظار</div></div>
+        <div class="scard"><div class="si">✅</div><div class="sv" style="color:var(--success)" id="stDel">۰</div><div class="sl">تحویل شده</div></div>
+        <div class="scard"><div class="si">💰</div><div class="sv" style="color:var(--accent);font-size:15px" id="stAmt">۰</div><div class="sl">مجموع (AFN)</div></div>
+      </div>
+      <div class="sec-h">
+        <span class="sec-t">آخرین حواله‌ها</span>
+        <span class="sec-l" onclick="sw('transfers')">مشاهده همه</span>
+      </div>
+      <div id="dRecent"></div>
+    </div>
+
+    <!-- TRANSFERS TAB -->
+    <div class="tab" id="tTransfers">
+      <div class="sbar">
+        <input class="si2" id="srch" type="text" placeholder="جستجو...">
+        <span class="sico">🔍</span>
+      </div>
+      <div class="chips">
+        <button class="chip on" onclick="flt('all',this)">همه</button>
+        <button class="chip" onclick="flt('pending',this)">در انتظار</button>
+        <button class="chip" onclick="flt('sent',this)">ارسال شده</button>
+        <button class="chip" onclick="flt('delivered',this)">تحویل شده</button>
+        <button class="chip" onclick="flt('cancelled',this)">لغو شده</button>
+      </div>
+      <div id="tList"></div>
+    </div>
+
+    <!-- REPORTS TAB -->
+    <div class="tab" id="tReports">
+      <div class="rsum">
+        <div class="rst"><div class="rv" id="rTot">۰</div><div class="rl">کل حواله</div></div>
+        <div class="rst"><div class="rv" style="color:var(--success)" id="rDel">۰</div><div class="rl">تحویل شده</div></div>
+        <div class="rst"><div class="rv" style="color:var(--accent)" id="rComm">۰</div><div class="rl">کمیسیون</div></div>
+      </div>
+      <div id="rList"></div>
+    </div>
+
+    <!-- USERS TAB -->
+    <div class="tab" id="tUsers">
+      <div style="padding:14px">
+        <button class="btn bp" onclick="openNewUser()">➕ کاربر جدید</button>
+      </div>
+      <div id="uList"></div>
+    </div>
+
+    <!-- SETTINGS TAB -->
+    <div class="tab" id="tSettings">
+      <div style="padding:14px;display:flex;flex-direction:column;gap:11px">
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="width:50px;height:50px;background:var(--elev);border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:24px">👤</div>
+            <div>
+              <div id="setN" style="font-size:16px;font-weight:700"></div>
+              <div id="setU" style="font-size:12px;color:var(--muted)"></div>
+              <div id="setR" style="margin-top:4px"></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div style="font-size:13px;font-weight:700;color:var(--txt2);margin-bottom:13px">🔑 تغییر رمز عبور</div>
+          <div class="fg"><label class="fl">رمز فعلی</label><input class="fi ltr" id="op" type="password"></div>
+          <div class="fg"><label class="fl">رمز جدید</label><input class="fi ltr" id="np" type="password"></div>
+          <div class="fg"><label class="fl">تکرار رمز جدید</label><input class="fi ltr" id="np2" type="password"></div>
+          <div id="pwdMsg" style="font-size:12px;margin-bottom:10px;display:none"></div>
+          <button class="btn bp btn-sm" style="width:100%" onclick="chgPwd()">ذخیره رمز</button>
+        </div>
+        <div class="card">
+          <div style="font-size:13px;font-weight:700;color:var(--txt2);margin-bottom:13px">📁 داده‌ها</div>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <button class="btn bg" onclick="exportCSV()">📥 خروجی CSV</button>
+            <button class="btn bg" onclick="doBackup()">💾 پشتیبان‌گیری JSON</button>
+            <button class="btn bg" onclick="doRestore()">📤 بازیابی پشتیبان</button>
+          </div>
+        </div>
+        <button class="btn bd" onclick="doLogout()">🚪 خروج از سیستم</button>
+        <div style="text-align:center;font-size:11px;color:var(--muted)">نسخه ۱.۰.۰ — کاملاً آفلاین</div>
+      </div>
+    </div>
+
+    <!-- AUDIT TAB -->
+    <div class="tab" id="tAudit">
+      <div class="sec-h"><span class="sec-t">📜 لاگ تغییرات</span></div>
+      <div id="auList"></div>
+    </div>
+
+  </div><!-- app-body -->
+
+  <!-- BOTTOM NAV -->
+  <nav class="bnav">
+    <button class="ni on" id="nDash" onclick="sw('Dash')"><span class="ni-i">🏠</span>داشبورد</button>
+    <button class="ni" id="nTransfers" onclick="sw('Transfers')"><span class="ni-i">📋</span>حواله‌ها</button>
+    <button class="ni" id="nReports" onclick="sw('Reports')"><span class="ni-i">📊</span>گزارش‌ها</button>
+    <button class="ni" id="nUsers" onclick="sw('Users')" style="display:none"><span class="ni-i">👥</span>کاربران</button>
+    <button class="ni" id="nAudit" onclick="sw('Audit')" style="display:none"><span class="ni-i">📜</span>لاگ</button>
+    <button class="ni" id="nSettings" onclick="sw('Settings')"><span class="ni-i">⚙️</span>تنظیمات</button>
+  </nav>
+
+  <button class="fab" id="fab" onclick="openNewTransfer()">➕ حواله جدید</button>
+</div>
+
+<!-- DETAIL SHEET -->
+<div class="ovl" id="detOvl" onclick="cx('detOvl')">
+  <div class="sheet" onclick="event.stopPropagation()">
+    <div class="sh"></div>
+    <div class="s-hdr"><div class="s-t">جزئیات حواله</div><button class="s-x" onclick="cx('detOvl')">✕</button></div>
+    <div class="s-b" id="detBody"></div>
+  </div>
+</div>
+
+<!-- TRANSFER FORM SHEET -->
+<div class="ovl" id="trOvl" onclick="cx('trOvl')">
+  <div class="sheet" onclick="event.stopPropagation()">
+    <div class="sh"></div>
+    <div class="s-hdr"><div class="s-t" id="trTitle">حواله جدید</div><button class="s-x" onclick="cx('trOvl')">✕</button></div>
+    <div class="s-b">
+      <div class="ttog">
+        <button class="tb on" id="tDom" onclick="sType('domestic')">داخلی (INT)</button>
+        <button class="tb" id="tIntl" onclick="sType('international')">خارجی (EXT)</button>
+      </div>
+      <div class="fg"><label class="fl">شماره حواله *</label><input class="fi ltr" id="fH" type="text" placeholder="HW-0001"></div>
+      <div class="fdiv"></div>
+      <div class="fsec">📤 فرستنده</div>
+      <div class="frow">
+        <div class="fg"><label class="fl">نام *</label><input class="fi" id="fSn" type="text"></div>
+        <div class="fg"><label class="fl">تلفن</label><input class="fi ltr" id="fSp" type="tel"></div>
+      </div>
+      <div class="fdiv"></div>
+      <div class="fsec">📍 گیرنده</div>
+      <div class="frow">
+        <div class="fg"><label class="fl">نام *</label><input class="fi" id="fRn" type="text"></div>
+        <div class="fg"><label class="fl">تلفن</label><input class="fi ltr" id="fRp" type="tel"></div>
+      </div>
+      <div class="fg"><label class="fl">کد ملی</label><input class="fi ltr" id="fNi" type="text"></div>
+      <div class="fdiv"></div>
+      <div class="fsec">💰 مالی</div>
+      <div class="frow">
+        <div class="fg"><label class="fl">مبلغ *</label><input class="fi ltr" id="fAm" type="number" min="0" step="any"></div>
+        <div class="fg"><label class="fl">ارز</label>
+          <select class="fsel" id="fCur">
+            <option value="AFN">AFN — افغانی</option>
+            <option value="USD">USD — دالر</option>
+            <option value="EUR">EUR — یورو</option>
+            <option value="IRR">IRR — ریال</option>
+            <option value="PKR">PKR — روپیه</option>
+            <option value="TRY">TRY — لیره</option>
+            <option value="AED">AED — درهم</option>
+            <option value="SAR">SAR — ریال سعودی</option>
+          </select>
+        </div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label class="fl">نرخ تبادل</label><input class="fi ltr" id="fRt" type="number" value="1" min="0" step="any"></div>
+        <div class="fg"><label class="fl">کمیسیون</label><input class="fi ltr" id="fCm" type="number" min="0" step="any"></div>
+      </div>
+      <div class="fg"><label class="fl">یادداشت</label><input class="fi" id="fNo" type="text"></div>
+      <div id="fErr" class="ebox" style="display:none">⚠️ <span id="fErrM"></span></div>
+      <button class="btn bp" style="margin-top:7px" onclick="saveTr()">💾 ذخیره حواله</button>
+    </div>
+  </div>
+</div>
+
+<!-- USER FORM SHEET -->
+<div class="ovl" id="usrOvl" onclick="cx('usrOvl')">
+  <div class="sheet" onclick="event.stopPropagation()">
+    <div class="sh"></div>
+    <div class="s-hdr"><div class="s-t" id="usrTitle">کاربر جدید</div><button class="s-x" onclick="cx('usrOvl')">✕</button></div>
+    <div class="s-b">
+      <div class="fg"><label class="fl">نام کامل *</label><input class="fi" id="uFn" type="text"></div>
+      <div class="fg"><label class="fl">نام کاربری *</label><input class="fi ltr" id="uUn" type="text"></div>
+      <div class="fg"><label class="fl">رمز عبور *</label><input class="fi ltr" id="uPw" type="password"></div>
+      <div class="fg"><label class="fl">نقش</label>
+        <select class="fsel" id="uRl">
+          <option value="employee">کارمند</option>
+          <option value="admin">مدیر</option>
+        </select>
+      </div>
+      <div class="fg"><label class="fl">تلفن</label><input class="fi ltr" id="uPh" type="tel"></div>
+      <div id="uErr" class="ebox" style="display:none">⚠️ <span id="uErrM"></span></div>
+      <button class="btn bp" style="margin-top:7px" onclick="saveUsr()">✅ ایجاد کاربر</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="tst"></div>
+
+<!-- HIDDEN FILE INPUT for restore -->
+<input type="file" id="restoreFile" accept=".json" style="display:none" onchange="restoreData(this)">
+
+<script>
+'use strict';
+// ══════════════════════════════════════════════
+//  CONSTANTS
+// ══════════════════════════════════════════════
+const CUR = {AFN:'؋',USD:'$',EUR:'€',IRR:'﷼',PKR:'₨',TRY:'₺',AED:'د.إ',SAR:'﷼'};
+const ST = {
+  pending:  {l:'در انتظار', c:'sp', i:'⏳'},
+  sent:     {l:'ارسال شده', c:'ss', i:'📤'},
+  delivered:{l:'تحویل شده', c:'sd', i:'✅'},
+  cancelled:{l:'لغو شده',  c:'sc', i:'❌'}
+};
+const AUDIT_ICONS = {login:'🔑',logout:'🚪',create:'✅',update:'✏️',delete:'🗑️'};
+const AUDIT_COLORS = {login:'rgba(16,185,129,.15)',logout:'rgba(239,68,68,.15)',create:'rgba(29,110,232,.15)',update:'rgba(245,158,11,.15)',delete:'rgba(239,68,68,.15)'};
+
+// ══════════════════════════════════════════════
+//  LOCAL STORAGE DB
+// ══════════════════════════════════════════════
+const DB = {
+  get: k => { try { return JSON.parse(localStorage.getItem(k)) } catch { return null } },
+  set: (k,v) => localStorage.setItem(k, JSON.stringify(v)),
+  users:     () => DB.get('u') || [],
+  setUsers:  v => DB.set('u', v),
+  trs:       () => DB.get('t') || [],
+  setTrs:    v => DB.set('t', v),
+  logs:      () => DB.get('l') || [],
+  log: (action, desc) => {
+    const ll = DB.logs();
+    ll.unshift({id:Date.now(), action, desc, uid: CU?.id, time: new Date().toISOString()});
+    DB.set('l', ll.slice(0, 300));
+  }
+};
+
+// ══════════════════════════════════════════════
+//  HASH (deterministic, offline-safe)
+// ══════════════════════════════════════════════
+function hash(pwd) {
+  const s = pwd + '_sarafi_salt_2024';
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h) ^ s.charCodeAt(i);
+  return 'h' + (h >>> 0).toString(16);
+}
+
+// ══════════════════════════════════════════════
+//  INIT DEFAULT DATA
+// ══════════════════════════════════════════════
+function initDB() {
+  if (DB.get('init')) return;
+  DB.setUsers([{
+    id:1, username:'admin', passwordHash:hash('Admin@1234'),
+    role:'admin', fullName:'مدیر سیستم', phone:'', isActive:true,
+    createdAt: new Date().toISOString()
+  }]);
+  DB.set('init', 1);
+}
+
+// ══════════════════════════════════════════════
+//  SESSION & AUTO-LOCK
+// ══════════════════════════════════════════════
+let CU = null; // current user
+let lockTimer = null;
+const LOCK_MS = 30 * 60 * 1000; // 30 min
+
+function getSession() { return DB.get('sess') }
+function setSession(uid) { DB.set('sess', {uid, t: Date.now()}) }
+function clearSession() { localStorage.removeItem('sess') }
+
+function resetLock() {
+  if (!CU) return;
+  clearTimeout(lockTimer);
+  lockTimer = setTimeout(() => { clearSession(); CU=null; showScr('lgn'); toast('جلسه منقضی شد 🔒'); }, LOCK_MS);
+}
+
+['touchstart','click','keydown'].forEach(e => document.addEventListener(e, resetLock, {passive:true}));
+
+// ══════════════════════════════════════════════
+//  AUTH
+// ══════════════════════════════════════════════
+function doLogin() {
+  const un = $('un').value.trim();
+  const pw = $('pw').value;
+  const user = DB.users().find(u => u.username === un);
+  const err = m => { show('lerr'); $('lerrm').textContent = m; };
+
+  hide('lerr');
+  if (!user)             return err('نام کاربری یافت نشد');
+  if (!user.isActive)    return err('حساب غیرفعال است');
+  if (hash(pw) !== user.passwordHash) return err('رمز عبور اشتباه است');
+
+  CU = user;
+  setSession(user.id);
+  // update last login
+  const us = DB.users(), i = us.findIndex(u=>u.id===user.id);
+  if (i>=0){ us[i].lastLogin=new Date().toISOString(); DB.setUsers(us); }
+  DB.log('login','ورود: '+user.fullName);
+  enterApp();
+}
+
+function doLogout() {
+  if (CU) DB.log('logout','خروج: '+CU.fullName);
+  clearSession(); CU=null; clearTimeout(lockTimer);
+  showScr('lgn'); $('pw').value='';
+}
+
+$('pw').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+$('un').addEventListener('keydown', e => { if(e.key==='Enter') $('pw').focus(); });
+
+// ══════════════════════════════════════════════
+//  SCREEN / TAB HELPERS
+// ══════════════════════════════════════════════
+function $(id){ return document.getElementById(id) }
+function show(id){ $(id).style.display='flex' }
+function hide(id){ $(id).style.display='none' }
+
+function showScr(id) {
+  document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
+  $(id).classList.add('on');
+}
+
+let curTab = 'Dash';
+function sw(name) {
+  curTab = name;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('on'));
+  const t = $('t'+name); if(t) t.classList.add('on');
+  const n = $('n'+name); if(n) n.classList.add('on');
+  $('fab').style.display = (name==='Dash'||name==='Transfers') ? 'flex' : 'none';
+  if(name==='Dash')      renderDash();
+  if(name==='Transfers') renderTList();
+  if(name==='Reports')   renderReports();
+  if(name==='Users')     renderUsers();
+  if(name==='Settings')  renderSettings();
+  if(name==='Audit')     renderAudit();
+}
+
+function cx(id) { $(id).classList.remove('on') }
+function openOvl(id) { $(id).classList.add('on') }
+
+function enterApp() {
+  showScr('app');
+  // show/hide nav items
+  const isAdmin = CU.role==='admin';
+  $('nUsers').style.display = isAdmin ? 'flex' : 'none';
+  $('nAudit').style.display = isAdmin ? 'flex' : 'none';
+  // topbar
+  $('tbUser').textContent = CU.fullName;
+  $('tbBadge').textContent = isAdmin ? 'مدیر' : 'کارمند';
+  $('tbBadge').className = 'badge '+(isAdmin?'ba':'be');
+  sw('Dash');
+  resetLock();
+}
+
+// ══════════════════════════════════════════════
+//  FORMATTERS
+// ══════════════════════════════════════════════
+function fn(n) {
+  if (!n && n!==0) return '۰';
+  return Number(n).toLocaleString('fa-IR');
+}
+function fd(iso) {
+  if (!iso) return '';
+  return new Date(iso).toLocaleDateString('fa-IR',{year:'numeric',month:'short',day:'numeric'});
+}
+function fdt(iso) {
+  if (!iso) return '';
+  return new Date(iso).toLocaleString('fa-IR',{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+function genCode() {
+  const y = new Date().getFullYear();
+  const n = DB.trs().filter(t=>!t.del).length + 1;
+  return `KHK-${y}-${String(n).padStart(4,'0')}`;
+}
+function toast(msg) {
+  const el=$('tst'); el.textContent=msg; el.style.opacity='1';
+  el.style.transform='translateX(-50%) translateY(0)';
+  clearTimeout(el._t);
+  el._t=setTimeout(()=>{el.style.opacity='0';el.style.transform='translateX(-50%) translateY(20px)';},2600);
+}
+
+// ══════════════════════════════════════════════
+//  TRANSFER CARD HTML
+// ══════════════════════════════════════════════
+function tcHTML(t) {
+  const s = ST[t.status]||ST.pending;
+  const cur = CUR[t.currency]||t.currency;
+  return `<div class="tc" onclick="openDet(${t.id})">
+    <div class="tc-top"><span class="tc-code">${t.code}</span><span class="tc-date">${fd(t.createdAt)}</span></div>
+    <div class="tc-ppl">
+      <div class="tc-p">
+        <div class="tc-pi" style="background:rgba(59,130,246,.15)">📤</div>
+        <div><div class="tc-pn">${t.sn}</div>${t.sp?`<div class="tc-pp">${t.sp}</div>`:''}</div>
+      </div>
+      <div class="tc-p">
+        <div class="tc-pi" style="background:rgba(16,185,129,.15)">📍</div>
+        <div><div class="tc-pn">${t.rn}</div>${t.rp?`<div class="tc-pp">${t.rp}</div>`:''}</div>
+      </div>
+    </div>
+    <div class="tc-bot">
+      <span class="tc-amt">${fn(t.am)} ${cur}</span>
+      <span class="sbadge ${s.c}">${s.i} ${s.l}</span>
+    </div>
+  </div>`;
+}
+
+// ══════════════════════════════════════════════
+//  DASHBOARD
+// ══════════════════════════════════════════════
+function renderDash() {
+  let trs = DB.trs().filter(t=>!t.del);
+  if (CU.role!=='admin') trs = trs.filter(t=>t.uid===CU.id);
+  const pend = trs.filter(t=>t.status==='pending').length;
+  const delv = trs.filter(t=>t.status==='delivered').length;
+  const amt  = trs.reduce((s,t)=>s+(t.am||0),0);
+  $('stTotal').textContent = fn(trs.length);
+  $('stPend').textContent  = fn(pend);
+  $('stDel').textContent   = fn(delv);
+  $('stAmt').textContent   = fn(Math.round(amt));
+  const recent = trs.slice().sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).slice(0,5);
+  $('dRecent').innerHTML = recent.length ? recent.map(tcHTML).join('') :
+    '<div class="emp"><div class="emp-i">📋</div><div class="emp-t">هنوز حواله‌ای ثبت نشده</div></div>';
+}
+
+// ══════════════════════════════════════════════
+//  TRANSFER LIST
+// ══════════════════════════════════════════════
+let fltSt = 'all';
+document.addEventListener('DOMContentLoaded', () => {
+  $('srch')?.addEventListener('input', renderTList);
+});
+
+function flt(st, btn) {
+  fltSt = st;
+  document.querySelectorAll('.chips .chip').forEach(c=>c.classList.remove('on'));
+  btn.classList.add('on');
+  renderTList();
+}
+
+function renderTList() {
+  const q = ($('srch')?.value||'').toLowerCase();
+  let trs = DB.trs().filter(t=>!t.del);
+  if (CU.role!=='admin') trs = trs.filter(t=>t.uid===CU.id);
+  if (fltSt!=='all') trs = trs.filter(t=>t.status===fltSt);
+  if (q) trs = trs.filter(t=>
+    t.sn?.toLowerCase().includes(q)||t.rn?.toLowerCase().includes(q)||
+    t.hw?.toLowerCase().includes(q)||t.code?.toLowerCase().includes(q));
+  trs.sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+  $('tList').innerHTML = trs.length ? trs.map(tcHTML).join('') :
+    '<div class="emp"><div class="emp-i">🔍</div><div class="emp-t">نتیجه‌ای یافت نشد</div></div>';
+}
+
+// ══════════════════════════════════════════════
+//  TRANSFER DETAIL
+// ══════════════════════════════════════════════
+function openDet(id) {
+  const t = DB.trs().find(x=>x.id===id);
+  if (!t) return;
+  const s = ST[t.status]||ST.pending;
+  const cur = CUR[t.currency]||t.currency;
+  const col = {pending:'var(--warn)',sent:'var(--info)',delivered:'var(--success)',cancelled:'var(--danger)'}[t.status]||'var(--warn)';
+  const isAdmin = CU.role==='admin';
+  const canEdit = (isAdmin||t.uid===CU.id) && t.status==='pending';
+  const total = (t.am||0)+(t.cm||0);
+
+  let acts = '';
+  if (isAdmin) {
+    if (t.status==='pending') acts=`<button class="btn bs btn-sm" style="width:100%;margin-bottom:8px" onclick="chSt(${t.id},'sent')">✅ تأیید حواله</button>
+      <button class="btn bd btn-sm" style="width:100%" onclick="chSt(${t.id},'cancelled')">❌ رد حواله</button>`;
+    if (t.status==='sent') acts=`<button class="btn bp btn-sm" style="width:100%" onclick="chSt(${t.id},'delivered')">📦 تحویل داده شد</button>`;
+  }
+
+  $('detBody').innerHTML = `
+    <div class="sbanner" style="background:${col}22;border:1px solid ${col}44;color:${col}">${s.i} ${s.l}</div>
+    <div class="ds">
+      <div class="ds-t">اطلاعات حواله</div>
+      <div class="dr"><span class="dk">کد حواله</span><span class="dv">${t.code}</span></div>
+      <div class="dr"><span class="dk">شماره حواله</span><span class="dv">${t.hw}</span></div>
+      <div class="dr"><span class="dk">نوع</span><span class="dv">${t.type==='domestic'?'داخلی':'خارجی'}</span></div>
+      <div class="dr"><span class="dk">ثبت کننده</span><span class="dv">${t.uname||'-'}</span></div>
+      <div class="dr"><span class="dk">تاریخ ثبت</span><span class="dv">${fdt(t.createdAt)}</span></div>
+      ${t.updatedAt?`<div class="dr"><span class="dk">آخرین ویرایش</span><span class="dv">${fdt(t.updatedAt)}</span></div>`:''}
+    </div>
+    <div class="ds">
+      <div class="ds-t">📤 فرستنده</div>
+      <div class="dr"><span class="dk">نام</span><span class="dv">${t.sn}</span></div>
+      ${t.sp?`<div class="dr"><span class="dk">تلفن</span><span class="dv">${t.sp}</span></div>`:''}
+      ${t.ni?`<div class="dr"><span class="dk">کد ملی</span><span class="dv">${t.ni}</span></div>`:''}
+    </div>
+    <div class="ds">
+      <div class="ds-t">📍 گیرنده</div>
+      <div class="dr"><span class="dk">نام</span><span class="dv">${t.rn}</span></div>
+      ${t.rp?`<div class="dr"><span class="dk">تلفن</span><span class="dv">${t.rp}</span></div>`:''}
+    </div>
+    <div class="ds">
+      <div class="ds-t">💰 مالی</div>
+      <div class="dr"><span class="dk">مبلغ</span><span class="dv hi">${fn(t.am)} ${cur}</span></div>
+      <div class="dr"><span class="dk">ارز</span><span class="dv">${t.currency}</span></div>
+      <div class="dr"><span class="dk">نرخ تبادل</span><span class="dv">${t.rt||1}</span></div>
+      ${t.cm?`<div class="dr"><span class="dk">کمیسیون</span><span class="dv" style="color:var(--warn)">${fn(t.cm)} ${cur}</span></div>`:''}
+      <div class="dr"><span class="dk">مجموع</span><span class="dv hi">${fn(total)} ${cur}</span></div>
+    </div>
+    ${t.no?`<div class="ds"><div class="ds-t">یادداشت</div><div style="padding:11px 14px;font-size:13px;color:var(--txt2)">${t.no}</div></div>`:''}
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
+      ${canEdit?`<button class="btn bg btn-sm" style="width:100%" onclick="openEditTr(${t.id})">✏️ ویرایش</button>`:''}
+      ${acts}
+      ${isAdmin?`<button class="btn bd btn-sm" style="width:100%;margin-top:4px" onclick="delTr(${t.id})">🗑️ حذف حواله</button>`:''}
+    </div>`;
+  openOvl('detOvl');
+}
+
+function chSt(id, ns) {
+  const trs = DB.trs(), i = trs.findIndex(t=>t.id===id);
+  if (i<0) return;
+  const old = ST[trs[i].status]?.l||trs[i].status;
+  trs[i].status = ns;
+  trs[i].updatedAt = new Date().toISOString();
+  if (ns==='delivered') trs[i].deliveredAt = new Date().toISOString();
+  DB.setTrs(trs);
+  DB.log('update',`وضعیت حواله ${trs[i].code}: ${old} ← ${ST[ns]?.l}`);
+  cx('detOvl'); toast('وضعیت تغییر کرد ✅'); renderDash(); renderTList();
+}
+
+function delTr(id) {
+  if (!confirm('حذف این حواله؟')) return;
+  const trs = DB.trs(), i = trs.findIndex(t=>t.id===id);
+  if (i>=0) { trs[i].del=true; DB.setTrs(trs); DB.log('delete','حذف حواله '+trs[i].code); }
+  cx('detOvl'); toast('حواله حذف شد 🗑️'); renderDash(); renderTList();
+}
+
+// ══════════════════════════════════════════════
+//  TRANSFER FORM
+// ══════════════════════════════════════════════
+let editTrId = null, curType = 'domestic';
+
+function sType(t) {
+  curType = t;
+  $('tDom').classList.toggle('on', t==='domestic');
+  $('tIntl').classList.toggle('on', t==='international');
+}
+
+function clearTrForm() {
+  ['fH','fSn','fSp','fRn','fRp','fNi','fNo'].forEach(id=>$(id).value='');
+  $('fAm').value=''; $('fRt').value='1'; $('fCm').value=''; $('fCur').value='AFN';
+  hide('fErr'); sType('domestic');
+}
+
+function openNewTransfer() {
+  editTrId=null; $('trTitle').textContent='حواله جدید'; clearTrForm(); openOvl('trOvl');
+}
+
+function openEditTr(id) {
+  const t = DB.trs().find(x=>x.id===id);
+  if (!t) return;
+  editTrId = id; $('trTitle').textContent='ویرایش حواله';
+  $('fH').value  = t.hw;  $('fSn').value = t.sn; $('fSp').value = t.sp||'';
+  $('fRn').value = t.rn;  $('fRp').value = t.rp||''; $('fNi').value = t.ni||'';
+  $('fAm').value = t.am;  $('fRt').value = t.rt||1; $('fCm').value = t.cm||'';
+  $('fCur').value= t.currency; $('fNo').value = t.no||'';
+  sType(t.type); hide('fErr');
+  cx('detOvl'); openOvl('trOvl');
+}
+
+function showFErr(m) { $('fErr').style.display='flex'; $('fErrM').textContent=m; }
+
+function saveTr() {
+  const hw = $('fH').value.trim();
+  const sn = $('fSn').value.trim();
+  const rn = $('fRn').value.trim();
+  const am = parseFloat($('fAm').value);
+
+  if (!hw) return showFErr('شماره حواله الزامی است');
+  if (!sn) return showFErr('نام فرستنده الزامی است');
+  if (!rn) return showFErr('نام گیرنده الزامی است');
+  if (!am || am<=0) return showFErr('مبلغ نامعتبر است');
+
+  const trs = DB.trs();
+  const dup = trs.find(t=>t.hw===hw && !t.del && t.id!==editTrId);
+  if (dup) return showFErr('این شماره حواله قبلاً استفاده شده');
+
+  hide('fErr');
+
+  if (editTrId) {
+    const i = trs.findIndex(t=>t.id===editTrId);
+    if (i>=0) {
+      Object.assign(trs[i], {
+        hw, type:curType, sn, rn, am,
+        currency:$('fCur').value, rt:parseFloat($('fRt').value)||1,
+        cm:parseFloat($('fCm').value)||null,
+        sp:$('fSp').value.trim()||null, rp:$('fRp').value.trim()||null,
+        ni:$('fNi').value.trim()||null, no:$('fNo').value.trim()||null,
+        updatedAt:new Date().toISOString()
+      });
+      DB.log('update','ویرایش حواله '+trs[i].code);
+    }
+  } else {
+    trs.push({
+      id:Date.now(), code:genCode(), hw, type:curType, sn, rn, am,
+      currency:$('fCur').value, rt:parseFloat($('fRt').value)||1,
+      cm:parseFloat($('fCm').value)||null,
+      sp:$('fSp').value.trim()||null, rp:$('fRp').value.trim()||null,
+      ni:$('fNi').value.trim()||null, no:$('fNo').value.trim()||null,
+      status:'pending', uid:CU.id, uname:CU.fullName, del:false,
+      createdAt:new Date().toISOString()
+    });
+    DB.log('create','ثبت حواله جدید');
+  }
+
+  DB.setTrs(trs); cx('trOvl');
+  toast(editTrId?'حواله ویرایش شد ✅':'حواله ثبت شد ✅');
+  renderDash(); renderTList();
+}
+
+// ══════════════════════════════════════════════
+//  REPORTS
+// ══════════════════════════════════════════════
+function renderReports() {
+  let trs = DB.trs().filter(t=>!t.del);
+  if (CU.role!=='admin') trs = trs.filter(t=>t.uid===CU.id);
+  const dv = trs.filter(t=>t.status==='delivered').length;
+  const cm = trs.reduce((s,t)=>s+(t.cm||0),0);
+  $('rTot').textContent = fn(trs.length);
+  $('rDel').textContent = fn(dv);
+  $('rComm').textContent = fn(Math.round(cm));
+  const sorted = trs.slice().sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+  $('rList').innerHTML = sorted.length ? sorted.map(tcHTML).join('') :
+    '<div class="emp"><div class="emp-i">📊</div><div class="emp-t">گزارشی وجود ندارد</div></div>';
+}
+
+// ══════════════════════════════════════════════
+//  USERS (admin only)
+// ══════════════════════════════════════════════
+function renderUsers() {
+  if (CU.role!=='admin') return;
+  const users = DB.users();
+  $('uList').innerHTML = users.map(u=>`
+    <div class="uc">
+      <div style="display:flex;align-items:center;gap:11px;margin-bottom:11px">
+        <div class="ua">${u.role==='admin'?'👑':'👤'}</div>
+        <div style="flex:1">
+          <div style="font-size:14px;font-weight:700">${u.fullName}</div>
+          <div style="font-size:11px;color:var(--muted)">@${u.username}</div>
+          ${u.phone?`<div style="font-size:11px;color:var(--muted)">${u.phone}</div>`:''}
+        </div>
+        <span class="badge ${u.role==='admin'?'ba':'be'}">${u.role==='admin'?'مدیر':'کارمند'}</span>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn ${u.isActive?'bg':'bs'} btn-sm" style="flex:1" onclick="togUsr(${u.id})">
+          ${u.isActive?'🔒 غیرفعال':'✅ فعال'}
+        </button>
+        ${u.id!==CU.id?`<button class="btn bd btn-sm" style="flex:1" onclick="delUsr(${u.id})">🗑️ حذف</button>`:''}
+      </div>
+    </div>`).join('');
+}
+
+function openNewUser() {
+  ['uFn','uUn','uPw','uPh'].forEach(id=>$(id).value='');
+  $('uRl').value='employee'; hide('uErr');
+  $('usrTitle').textContent='کاربر جدید';
+  openOvl('usrOvl');
+}
+
+function saveUsr() {
+  const fn2=$('uFn').value.trim(), un=$('uUn').value.trim(), pw=$('uPw').value;
+  const showE=m=>{$('uErr').style.display='flex';$('uErrM').textContent=m;};
+  hide('uErr');
+  if (!fn2) return showE('نام کامل الزامی است');
+  if (!un)  return showE('نام کاربری الزامی است');
+  if (pw.length<6) return showE('رمز حداقل ۶ کاراکتر');
+  const us=DB.users();
+  if (us.find(u=>u.username===un)) return showE('نام کاربری تکراری است');
+  us.push({id:Date.now(),username:un,passwordHash:hash(pw),role:$('uRl').value,
+    fullName:fn2,phone:$('uPh').value.trim()||'',isActive:true,createdAt:new Date().toISOString()});
+  DB.setUsers(us); DB.log('create','کاربر جدید: '+fn2);
+  cx('usrOvl'); toast('کاربر ایجاد شد ✅'); renderUsers();
+}
+
+function togUsr(id) {
+  const us=DB.users(), i=us.findIndex(u=>u.id===id);
+  if (i<0||us[i].id===CU.id) return;
+  us[i].isActive=!us[i].isActive; DB.setUsers(us);
+  DB.log('update',`کاربر ${us[i].fullName}: ${us[i].isActive?'فعال':'غیرفعال'}`);
+  toast('وضعیت تغییر کرد'); renderUsers();
+}
+
+function delUsr(id) {
+  if (!confirm('حذف این کاربر؟')) return;
+  const us=DB.users().filter(u=>u.id!==id); DB.setUsers(us);
+  DB.log('delete','حذف کاربر'); toast('کاربر حذف شد'); renderUsers();
+}
+
+// ══════════════════════════════════════════════
+//  SETTINGS
+// ══════════════════════════════════════════════
+function renderSettings() {
+  $('setN').textContent = CU.fullName;
+  $('setU').textContent = '@'+CU.username;
+  $('setR').innerHTML = `<span class="badge ${CU.role==='admin'?'ba':'be'}">${CU.role==='admin'?'مدیر':'کارمند'}</span>`;
+}
+
+function chgPwd() {
+  const op=$('op').value, np=$('np').value, np2=$('np2').value;
+  const msg=$('pwdMsg');
+  const err=m=>{msg.style.color='var(--danger)';msg.style.display='block';msg.textContent=m;};
+  const ok=m=>{msg.style.color='var(--success)';msg.style.display='block';msg.textContent=m;};
+  if (hash(op)!==CU.passwordHash) return err('رمز فعلی اشتباه است');
+  if (np.length<6) return err('رمز جدید حداقل ۶ کاراکتر');
+  if (np!==np2) return err('رمزها مطابقت ندارند');
+  const us=DB.users(), i=us.findIndex(u=>u.id===CU.id);
+  us[i].passwordHash=hash(np); DB.setUsers(us); CU.passwordHash=hash(np);
+  ['op','np','np2'].forEach(id=>$(id).value='');
+  DB.log('update','تغییر رمز عبور');
+  ok('رمز عبور تغییر کرد ✅'); setTimeout(()=>msg.style.display='none',3000);
+}
+
+function exportCSV() {
+  let trs=DB.trs().filter(t=>!t.del);
+  if (CU.role!=='admin') trs=trs.filter(t=>t.uid===CU.id);
+  const rows=[['کد حواله','شماره حواله','نوع','فرستنده','گیرنده','مبلغ','ارز','کمیسیون','وضعیت','ثبت کننده','تاریخ']];
+  trs.sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).forEach(t=>rows.push([
+    t.code,t.hw,t.type==='domestic'?'داخلی':'خارجی',t.sn,t.rn,t.am,t.currency,t.cm||0,
+    ST[t.status]?.l||t.status,t.uname||'',fd(t.createdAt)
+  ]));
+  const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  dl('\uFEFF'+csv,'text/csv',`sarafi_${Date.now()}.csv`);
+  toast('فایل CSV دانلود شد 📥');
+}
+
+function doBackup() {
+  const data={users:DB.users(),transfers:DB.trs(),logs:DB.logs(),v:1,at:new Date().toISOString()};
+  dl(JSON.stringify(data,null,2),'application/json',`sarafi_backup_${Date.now()}.json`);
+  toast('پشتیبان‌گیری انجام شد 💾');
+}
+
+function doRestore() { $('restoreFile').click(); }
+
+function restoreData(input) {
+  const file=input.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try {
+      const data=JSON.parse(e.target.result);
+      if (!data.users||!data.transfers) return alert('فایل معتبر نیست');
+      if (!confirm('بازیابی داده‌ها؟ داده‌های فعلی جایگزین می‌شوند.')) return;
+      DB.setUsers(data.users); DB.setTrs(data.transfers);
+      if (data.logs) DB.set('l',data.logs);
+      toast('بازیابی انجام شد ✅'); renderDash();
+    } catch { alert('خطا در خواندن فایل'); }
+    input.value='';
+  };
+  reader.readAsText(file);
+}
+
+function dl(content, type, name) {
+  const b=new Blob([content],{type}), a=document.createElement('a');
+    a.href=URL.createObjectURL(b); a.download=name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+// ══════════════════════════════════════════════
+//  AUDIT LOG
+// ══════════════════════════════════════════════
+function renderAudit() {
+  const logs = DB.logs();
+  $('auList').innerHTML = logs.length ? logs.map(l=>`
+    <div class="ait">
+      <div class="aii" style="background:${AUDIT_COLORS[l.action]||'rgba(71,85,105,.15)'}">${AUDIT_ICONS[l.action]||'📝'}</div>
+      <div>
+        <div style="font-size:13px;font-weight:600">${l.desc}</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:3px">${fdt(l.time)}</div>
+      </div>
+    </div>`).join('') :
+    '<div class="emp"><div class="emp-i">📜</div><div class="emp-t">لاگی وجود ندارد</div></div>';
+}
+
+// ══════════════════════════════════════════════
+//  PWA INSTALL (inline — no external files needed)
+// ══════════════════════════════════════════════
+let dp = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); dp = e;
+  setTimeout(() => $('ib').classList.add('show'), 2500);
+});
+$('ibBtn').addEventListener('click', async () => {
+  if (!dp) return;
+  dp.prompt();
+  await dp.userChoice;
+  dp = null; $('ib').classList.remove('show');
+});
+$('ibX').addEventListener('click', () => $('ib').classList.remove('show'));
+
+// Inline Service Worker (blob URL — works without external sw.js file)
+if ('serviceWorker' in navigator) {
+  const swCode = `
+    const C='sarafi-v3';
+    self.addEventListener('install', e => { self.skipWaiting(); });
+    self.addEventListener('activate', e => { e.waitUntil(clients.claim()); });
+    self.addEventListener('fetch', e => {
+      if (e.request.method !== 'GET') return;
+      e.respondWith(
+        caches.open(C).then(cache =>
+          cache.match(e.request).then(cached => {
+            const net = fetch(e.request).then(res => {
+              if (res && res.status === 200) cache.put(e.request, res.clone());
+              return res;
+            }).catch(() => cached);
+            return cached || net;
+          })
+        )
+      );
+    });
+  `;
+  const blob = new Blob([swCode], {type:'application/javascript'});
+  const swURL = URL.createObjectURL(blob);
+  navigator.serviceWorker.register(swURL, {scope:'/'})
+    .then(() => console.log('SW registered'))
+    .catch(() => {});
+}
+
+// Inline manifest injection
+(function() {
+  const manifest = {
+    name: 'صرافی خیبر',
+    short_name: 'صرافی',
+    description: 'سیستم مدیریت حواله',
+    start_url: window.location.href,
+    display: 'standalone',
+    background_color: '#0A0F1E',
+    theme_color: '#1D6EE8',
+    orientation: 'portrait',
+    lang: 'fa',
+    dir: 'rtl',
+    icons: [{
+      src: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='100' fill='%231D6EE8'/><text x='256' y='360' text-anchor='middle' font-size='280' fill='white'>💱</text></svg>`),
+      sizes: '512x512',
+      type: 'image/svg+xml',
+      purpose: 'any maskable'
+    }]
+  };
+  const blob = new Blob([JSON.stringify(manifest)], {type:'application/manifest+json'});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('link');
+  link.rel = 'manifest'; link.href = url;
+  document.head.appendChild(link);
+})();
+
+// ══════════════════════════════════════════════
+//  BOOT
+// ══════════════════════════════════════════════
+initDB();
+
+// Init search listener after DOM ready
+$('srch').addEventListener('input', renderTList);
+
+setTimeout(() => {
+  const sess = getSession();
+  if (sess) {
+    const user = DB.users().find(u => u.id===sess.uid && u.isActive);
+    if (user) {
+      CU = user;
+      enterApp();
+      return;
+    }
+  }
+  showScr('lgn');
+}, 1600);
+
+</script>
+</body>
+</html>
